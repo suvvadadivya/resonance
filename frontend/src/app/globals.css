@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Neon Pulse City */
+  --neon-cyan: #00f5ff;
+  --neon-pink: #ff006e;
+  --neon-purple: #8338ec;
+  --neon-yellow: #ffbe0b;
+  --neon-green: #06d6a0;
+
+  /* Dreamveil Forest */
+  --dream-lavender: #c77dff;
+  --dream-mint: #80ffdb;
+  --dream-peach: #ffb347;
+  --dream-rose: #ff6b9d;
+  --dream-gold: #ffd700;
+
+  /* Base */
+  --void: #050508;
+  --midnight: #0d0d1a;
+  --slate: #1a1a2e;
+
+  /* Fonts */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--void);
+  color: white;
+  font-family: var(--font-body);
+}
+
+/* Neon glow utilities */
+.glow-cyan {
+  text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+}
+.glow-pink {
+  text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+}
+.glow-purple {
+  text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+}
+
+/* Border glow */
+.border-glow-cyan {
+  box-shadow: 0 0 10px var(--neon-cyan), inset 0 0 10px rgba(0, 245, 255, 0.05);
+  border-color: var(--neon-cyan);
+}
+.border-glow-pink {
+  box-shadow: 0 0 10px var(--neon-pink), inset 0 0 10px rgba(255, 0, 110, 0.05);
+  border-color: var(--neon-pink);
+}
+.border-glow-dream {
+  box-shadow: 0 0 15px var(--dream-lavender), inset 0 0 15px rgba(199, 125, 255, 0.05);
+  border-color: var(--dream-lavender);
+}
+
+/* Scanline overlay for cyberpunk UI */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.05) 2px,
+    rgba(0, 0, 0, 0.05) 4px
+  );
+  pointer-events: none;
+}
+
+/* Shimmer effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--midnight);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neon-cyan);
+  border-radius: 3px;
+}
+
+/* Game canvas container */
+#game-container canvas {
+  display: block;
+  margin: 0 auto;
+}
