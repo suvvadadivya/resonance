@@ -22,7 +22,7 @@ export class CombatSystem {
 
     let hit = false;
 
-    (enemies.getChildren() as Enemy[]).forEach((enemy) => {
+    (enemies.getChildren() as unknown as Enemy[]).forEach((enemy) => {
       if (!enemy.active) return;
       const dist = Phaser.Math.Distance.Between(player.x, player.y, enemy.x, enemy.y);
       if (dist < range) {
@@ -66,7 +66,7 @@ export class CombatSystem {
     });
 
     // Hit ALL enemies with massive damage
-    (enemies.getChildren() as Enemy[]).forEach((enemy) => {
+    (enemies.getChildren() as unknown as Enemy[]).forEach((enemy) => {
       if (!enemy.active) return;
       const dist = Phaser.Math.Distance.Between(player.x, player.y, enemy.x, enemy.y);
       if (dist < 250) {

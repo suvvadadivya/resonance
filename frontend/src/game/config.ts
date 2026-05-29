@@ -30,14 +30,15 @@ export default function GameConfig(
 ): Types.Core.GameConfig {
   // Scenes will be dynamically loaded after boot
   return {
-    type: Phaser.AUTO,
+    type: Phaser.CANVAS, // Use Canvas instead of AUTO to avoid WebGL issues
     parent,
-    width: parent.clientWidth || 1280,
-    height: parent.clientHeight || 720,
+    width: typeof window !== "undefined" ? (parent.clientWidth || 1280) : 1280,
+    height: typeof window !== "undefined" ? (parent.clientHeight || 720) : 720,
     backgroundColor: "#050508",
     scale: {
       mode: Phaser.Scale.RESIZE,
       autoCenter: Phaser.Scale.CENTER_BOTH,
+      expandParent: true,
     },
     physics: {
       default: "arcade",

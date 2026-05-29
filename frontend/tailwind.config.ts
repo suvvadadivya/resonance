@@ -62,6 +62,7 @@ const config: Config = {
       backgroundImage: {
         "neon-grid": "linear-gradient(rgba(0,245,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,0.05) 1px, transparent 1px)",
         "dream-gradient": "radial-gradient(ellipse at center, rgba(199,125,255,0.15) 0%, rgba(128,255,219,0.05) 50%, transparent 100%)",
+        "radial-glow": "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,245,255,0.1) 0%, transparent 70%)",
       },
       backgroundSize: {
         "grid": "40px 40px",

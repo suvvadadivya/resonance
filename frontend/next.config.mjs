@@ -4,7 +4,7 @@ const nextConfig = {
   images: {
     domains: ["i.scdn.co", "mosaic.scdn.co"], // Spotify image CDNs
   },
-  webpack: (config: { externals: string[] }) => {
+  webpack: (config) => {
     // Phaser requires canvas, exclude from SSR
     config.externals = [...(config.externals || []), "canvas"];
     return config;
